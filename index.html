@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFlow | Personalized Nutrition & Health</title>
+    <meta name="description" content="Calculate your daily protein and vitamin requirements based on height, weight, age, and health conditions.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>NutriFlow</h1>
+            <p style="color: var(--text-muted)">Intelligent Nutrition Tailored to Your Biology</p>
+        </header>
+
+        <main id="app">
+            <section id="form-section" class="glass-card fade-in">
+                <form id="health-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" required min="1" max="120" placeholder="e.g. 25">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" required step="0.1" placeholder="e.g. 70">
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" required step="0.1" placeholder="e.g. 175">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity" required>
+                            <option value="sedentary">Sedentary (Office job, little exercise)</option>
+                            <option value="light">Lightly Active (1-3 days/week exercise)</option>
+                            <option value="moderate">Moderately Active (3-5 days/week exercise)</option>
+                            <option value="active">Very Active (6-7 days/week exercise)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goal">Your Goal</label>
+                        <select id="goal" required>
+                            <option value="maintain">Maintain Weight</option>
+                            <option value="lose">Lose Weight (-500 kcal)</option>
+                            <option value="gain">Gain Weight (+500 kcal)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Health Conditions (if any)</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="disease" value="diabetes" style="width: auto;"> Diabetes
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="disease" value="hypertension" style="width: auto;"> Hypertension
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="disease" value="kidney" style="width: auto;"> Kidney Disease
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="disease" value="anemia" style="width: auto;"> Anemia
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Generate Health Plan</button>
+                </form>
+            </section>
+
+            <section id="results-section" class="hidden fade-in">
+                <div class="glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                        <div>
+                            <h2>Your Daily Blueprint</h2>
+                            <p id="user-summary" style="color: var(--text-muted)"></p>
+                        </div>
+                        <button onclick="location.reload()" class="badge" style="border: none; cursor: pointer;">Recalculate</button>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h3>Target Calories</h3>
+                            <div class="result-value" id="res-calories">--</div>
+                            <div class="badge" id="res-goal-badge">Maintain Weight</div>
+                        </div>
+                        <div class="result-card">
+                            <h3>Protein Requirement</h3>
+                            <div class="result-value" id="res-protein">--</div>
+                            <div class="badge">Critical for Muscles</div>
+                        </div>
+                        <div class="result-card">
+                            <h3>Key Vitamins</h3>
+                            <div id="res-vitamins" style="margin-top: 1rem;">
+                                <!-- Vitamins will be injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="diet-plan-section" style="margin-top: 3rem;">
+                        <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem;">Your Recommended Diet Plan</h2>
+                        <div class="diet-grid" id="diet-grid">
+                            <!-- Diet plan cards injected here -->
+                        </div>
+                    </div>
+
+                    <div id="health-warnings" style="margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2);" class="hidden">
+                        <h4 style="color: #ef4444; margin-bottom: 0.5rem;">Clinical Considerations</h4>
+                        <ul id="warning-list" style="padding-left: 1.5rem; font-size: 0.9rem; color: #fca5a5;">
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
